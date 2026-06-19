@@ -3,85 +3,137 @@ import io
 from datetime import datetime
 import markdown2  # assuming markdown2 is installed
 
-def generate_html(messages):
+def generate_html(messages, quiz=None):
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     chat_content = ""
     interaction_count = 0
-    user_emoji = "User"  # Emoji for user
-    assistant_emoji = "AI-Tutor"  # Emoji for assistant
+    user_emoji = "You"  # Label for user
+    assistant_emoji = "academyEX Copilot"  # Label for assistant
 
     for message in messages:
         role_class = 'user' if message['role'] == 'user' else 'assistant'
         emoji = user_emoji if role_class == 'user' else assistant_emoji
         if role_class == 'user':
             interaction_count += 1
-        
+
         formatted_content = markdown2.markdown(message['content']).replace('\\n', '<br>')
         chat_content += f"<div class='message {role_class}'><span class='emoji'>{emoji}</span>{formatted_content}</div>"
+
+    # Optional generated-quiz section (Markdown -> HTML), rendered above the chat.
+    quiz_section = ""
+    if quiz:
+        quiz_html = markdown2.markdown(quiz, extras=["fenced-code-blocks", "tables"])
+        quiz_section = (
+            "<div class='quiz'>"
+            "<div class='section-title'>📝 Generated Quiz</div>"
+            f"{quiz_html}</div>"
+        )
 
     html_content = f"""
     <!DOCTYPE html>
     <html>
     <head>
-        <title>EduMentor Chat History</title>
+        <meta charset="UTF-8">
+        <title>academyEX Copilot — Session Report</title>
         <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
         <style>
+        body {{
+            background-color: #f3f4f6;
+        }}
         .container {{
             margin-top: 20px;
-            background: white;
-            border-radius: 0.25rem;
-            box-shadow: 0 0.125rem 0.25rem rgba(0,0,0,.075);
+            background: #ffffff;
+            border-radius: 0.5rem;
+            box-shadow: 0 0.125rem 0.5rem rgba(0,0,0,.12);
+            overflow: hidden;
         }}
         .header {{
-            background-color: #30694b; /* A deep, elegant shade of green */
-            color: white;
+            background-color: #000000; /* academyEX black */
+            color: #ffffff;
+            /* tri-colour academyEX accent: orange -> gold -> violet */
+            border-bottom: 4px solid #ff6100;
+            border-image: linear-gradient(90deg, #ff6100, #e2b104, #6341b1) 1;
             padding: 1rem;
             text-align: center;
         }}
         .message {{
             padding: 0.5rem 1rem;
-            margin-bottom: 0.5rem;
+            margin: 0.5rem 1rem;
             border-radius: 10px;
-            color: #000080; /* Navy */
+            color: #111111;
         }}
         .user {{
-            background-color: #e8f5e9; /* Light Emerald Green */
+            background-color: #f3f4f6; /* light gray for the student */
             align-self: flex-start;
             text-align: left;
         }}
         .assistant {{
-            background-color: #d4edda;
+            background-color: #fff3ec; /* soft orange tint */
+            border-left: 4px solid #ff6100; /* academyEX brand orange */
         }}
         .footer {{
-            background-color: #30694b; /* A deep, elegant shade of green */
-            color: white;
+            background-color: #000000; /* academyEX black */
+            color: #ffffff;
+            /* tri-colour academyEX accent: orange -> gold -> violet */
+            border-top: 4px solid #ff6100;
+            border-image: linear-gradient(90deg, #ff6100, #e2b104, #6341b1) 1;
             padding: 1rem;
             text-align: center;
         }}
         .timestamp, .interaction-count {{
             font-size: 0.875rem;
-            color: #6c757d;
+            color: #e2b104; /* academyEX gold */
             text-align: center;
             padding: 0.5rem 0;
         }}
         .emoji {{
             font-size: 1.2em;
             margin-right: 0.5rem;
+            color: #ff6100; /* academyEX brand orange (default) */
+            font-weight: 600;
+        }}
+        .user .emoji {{
+            color: #6341b1; /* academyEX violet — the student */
+        }}
+        .assistant .emoji {{
+            color: #ff6100; /* academyEX brand orange — the copilot */
+        }}
+        .section-title {{
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #ff6100; /* academyEX brand orange */
+            padding: 0.75rem 1rem 0;
+        }}
+        .quiz {{
+            margin: 0.5rem 1rem;
+            padding: 0.25rem 1rem 1rem;
+            background: #fbfbfd;
+            border-left: 4px solid #6341b1; /* academyEX violet */
+            border-radius: 10px;
+            color: #111111;
+        }}
+        .quiz h2 {{
+            font-size: 1.05rem;
+            color: #6341b1; /* academyEX violet */
+            border-bottom: 2px solid #e2b104; /* academyEX gold */
+            padding-bottom: 0.25rem;
+            margin-top: 1rem;
         }}
         </style>
     </head>
     <body>
         <div class="container">
             <div class="header">
-                <h1>EduMentor Chat History</h1>
+                <h1>academyEX Copilot — Session Report</h1>
                 <div>Generated on: {timestamp}</div>
                 <div>Total Q&A Interactions: {interaction_count}</div>
             </div>
+            {quiz_section}
             <div>
                 {chat_content}
             </div>
             <div class="footer">
-                This conversation is generated by EduMentor AI Tutor.
+                This conversation was generated by academyEX Copilot.
             </div>
         </div>
     </body>

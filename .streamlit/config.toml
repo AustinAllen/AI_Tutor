@@ -1,0 +1,16 @@
+# academyEX Copilot theme — official academyEX brand colors
+# Sampled from the live academyex.com stylesheet (computed styles / SVG fills):
+#   brand orange  #ff6100  (primary CTA / logo accent)
+#   gold/amber    #e2b104  (headings, highlights)
+#   violet        #6341b1  (secondary accent)
+#   lime          #e1e146  (tertiary accent)
+# academyEX presents as a light canvas (white body, black footer) with these
+# vivid accents, so this is a light theme with the brand orange as primary.
+[theme]
+base = "light"
+primaryColor = "#ff6100"             # academyEX brand orange (buttons, focus)
+backgroundColor = "#ffffff"          # white canvas
+secondaryBackgroundColor = "#f3f4f6" # sidebar / cards (gray-100, as used on site)
+textColor = "#111111"                # near-black body text
+linkColor = "#6341b1"                # academyEX violet (secondary accent — links)
+font = "sans serif"

@@ -1,11 +1,14 @@
-# AI-Tutor: Customized AI Tutoring for Diverse Academic Courses
+# academyEX Copilot: AI Learning Companion for Mid-Career Professionals
 
 <div align="center">
-    <img src="sb_logo.png" alt="AI_Tutor" width="200"/>
+    <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="academyex-copilot-logo-dark.svg">
+        <img src="academyex-copilot-logo.svg" alt="academyEX Copilot" width="340"/>
+    </picture>
 </div>
 
 ## Overview
-AI-Tutor, an educational web app, integrates the latest OpenAI's Assistant API and Retrieval-Augmented Generation (RAG) to offer personalized tutoring across various academic courses. It adapts to specific course materials, ensuring a dynamic, responsive, and tailored learning experience.
+academyEX Copilot is an educational web app that pairs OpenAI's Responses API with Retrieval-Augmented Generation (RAG) to deliver personalized tutoring grounded in your own programme materials. It adapts to specific course content, ensuring a dynamic, responsive, and tailored learning experience that builds capability for the realities of modern work.
 
 ## Core Features
 - **Versatile Application**: Adaptable to any course with the requirement of uploading course-specific materials.
